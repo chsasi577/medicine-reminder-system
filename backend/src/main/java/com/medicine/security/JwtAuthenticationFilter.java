@@ -39,11 +39,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             FilterChain filterChain)
             throws ServletException, IOException {
 
-        final String authorizationHeader =
+        String authorizationHeader =
                 request.getHeader("Authorization");
 
-        if (authorizationHeader == null
-                || !authorizationHeader.startsWith("Bearer ")) {
+        if (authorizationHeader == null ||
+                !authorizationHeader.startsWith("Bearer ")) {
 
             filterChain.doFilter(request, response);
             return;
@@ -54,15 +54,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
             String email = jwtService.extractEmail(token);
 
-            if (email != null
-                    && SecurityContextHolder.getContext()
+            if (email != null &&
+                    SecurityContextHolder.getContext()
                             .getAuthentication() == null) {
 
                 User user = userRepository.findByEmail(email)
                         .orElse(null);
 
-                if (user != null
-                        && jwtService.isTokenValid(token, email)) {
+                if (user != null &&
+                        jwtService.isTokenValid(token, email)) {
 
                     UsernamePasswordAuthenticationToken authentication =
                             new UsernamePasswordAuthenticationToken(
