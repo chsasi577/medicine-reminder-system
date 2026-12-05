@@ -1,0 +1,42 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/application-local.properties
+
+# Firebase private credentials
+**/serviceAccountKey.json
+**/*service-account*.json
+**/*firebase-adminsdk*.json
+
+# Java / Maven
+**/target/
+*.class
+
+# Node / React
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Python
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Uploaded files and patient data
+**/uploads/
+**/prescriptions/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
