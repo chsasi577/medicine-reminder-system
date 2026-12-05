@@ -1,4 +1,3 @@
-
 package com.medicine.config;
 
 import com.google.auth.oauth2.GoogleCredentials;
@@ -7,8 +6,11 @@ import com.google.firebase.FirebaseOptions;
 import org.springframework.context.annotation.Configuration;
 
 import jakarta.annotation.PostConstruct;
+import java.io.ByteArrayInputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 
 @Configuration
 public class FirebaseConfig {
@@ -18,25 +20,22 @@ public class FirebaseConfig {
 
         if (FirebaseApp.getApps().isEmpty()) {
 
-            FileInputStream serviceAccount =
-                new FileInputStream(
-                    "firebase/serviceAccountKey.json"
-                );
+            String json = System.getenv("FIREBASE_CREDENTIALS");
 
-            FirebaseOptions options =
-                FirebaseOptions.builder()
-                    .setCredentials(
-                        GoogleCredentials.fromStream(serviceAccount)
-                    )
-                    .build();
+            try (InputStream serviceAccount =
+                     (json != null && !json.isBlank())
+                         ? new ByteArrayInputStream(json.getBytes(StandardCharsets.UTF_8))
+                         : new FileInputStream("firebase/serviceAccountKey.json")) {
 
-            FirebaseApp.initializeApp(options);
+                FirebaseOptions options =
+                    FirebaseOptions.builder()
+                        .setCredentials(GoogleCredentials.fromStream(serviceAccount))
+                        .build();
 
-            serviceAccount.close();
+                FirebaseApp.initializeApp(options);
+            }
 
-            System.out.println(
-                "Firebase initialized successfully!"
-            );
+            System.out.println("Firebase initialized successfully!");
         }
     }
 }
