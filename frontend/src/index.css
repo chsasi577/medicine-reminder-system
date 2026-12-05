@@ -1,0 +1,812 @@
+/* =========================================================
+   Smart Medicine Reminder — Professional Healthcare UI
+   Complete replacement for src/index.css
+   ========================================================= */
+
+:root {
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #172b3a;
+  background: #f3f7fa;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --primary: #087e8b;
+  --primary-dark: #06616d;
+  --primary-soft: #e7f5f6;
+  --navy: #173b50;
+  --text: #203746;
+  --muted: #687d8b;
+  --border: #dce7ed;
+  --surface: #ffffff;
+  --background: #f3f7fa;
+  --success: #16835d;
+  --success-bg: #e8f6ef;
+  --danger: #c3424b;
+  --danger-bg: #fff0f0;
+  --warning: #9a6a12;
+  --warning-bg: #fff6df;
+  --shadow: 0 8px 28px rgba(26, 62, 79, 0.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+a {
+  color: var(--primary-dark);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--primary);
+}
+
+::selection {
+  background: #ccebed;
+  color: var(--navy);
+}
+
+/* Shared page layout and top navigation */
+
+.dashboard-container,
+.medicine-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(8, 126, 139, 0.06), transparent 28rem),
+    var(--background);
+}
+
+.dashboard-header {
+  min-height: 78px;
+  padding: 16px clamp(20px, 4vw, 58px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: #fff;
+  background: linear-gradient(115deg, #075d70, #087e8b 58%, #1595a0);
+  box-shadow: 0 4px 18px rgba(7, 75, 91, 0.16);
+}
+
+.dashboard-header h1 {
+  color: #fff;
+  font-size: clamp(20px, 2.2vw, 27px);
+  font-weight: 700;
+  letter-spacing: -0.45px;
+}
+
+.logout-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 42px;
+  padding: 9px 17px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--primary-dark);
+  text-decoration: none;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.logout-button:hover {
+  background: #eaf7f8;
+  color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.dashboard-content {
+  width: min(100% - 48px, 1440px);
+  margin: 0 auto;
+  padding: clamp(26px, 4vw, 48px) 0 64px;
+}
+
+.dashboard-content h2 {
+  margin: 0 0 10px;
+  color: var(--navy);
+  font-size: clamp(23px, 2.4vw, 30px);
+  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: -0.55px;
+}
+
+.dashboard-content > p {
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Main dashboard navigation cards */
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 28px 0 34px;
+}
+
+.dashboard-card {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-2px);
+  border-color: #b9dce0;
+  box-shadow: 0 12px 30px rgba(26, 62, 79, 0.1);
+}
+
+.dashboard-cards > a.dashboard-card {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  border-top: 3px solid var(--primary);
+}
+
+.dashboard-cards > a.dashboard-card:hover {
+  color: var(--navy);
+  background: #fcffff;
+}
+
+.dashboard-card h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.dashboard-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Reminder sections */
+
+.reminders-section {
+  margin-top: 30px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: var(--shadow);
+}
+
+.reminders-section > h2 {
+  margin-bottom: 10px;
+}
+
+.reminders-section > h3 {
+  margin: 25px 0 12px;
+  color: var(--navy);
+  font-size: 18px;
+}
+
+.reminders-section > p {
+  margin: 8px 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.push-notification-section {
+  margin: 18px 0;
+  padding: 21px 23px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: 0 4px 16px rgba(26, 62, 79, 0.045);
+}
+
+.push-notification-section h3 {
+  margin-bottom: 7px;
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.push-notification-section p {
+  margin: 7px 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.reminder-card {
+  margin: 13px 0;
+  border-left: 4px solid var(--primary);
+  border-top: 1px solid var(--border);
+}
+
+.reminder-card h3 {
+  margin-bottom: 12px;
+  color: var(--navy);
+  font-size: 19px;
+}
+
+.reminder-card p {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.reminder-card p strong {
+  color: var(--text);
+}
+
+.reminder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+/* Buttons */
+
+button,
+.medicine-form-card button,
+.prescription-form-card button {
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+button:hover:not(:disabled),
+.medicine-form-card button:hover:not(:disabled),
+.prescription-form-card button:hover:not(:disabled) {
+  background: var(--primary-dark);
+  box-shadow: 0 4px 12px rgba(8, 126, 139, 0.16);
+  transform: translateY(-1px);
+}
+
+.reminder-actions button:nth-child(1) {
+  background: var(--success);
+}
+
+.reminder-actions button:nth-child(1):hover {
+  background: #106b4b;
+}
+
+.reminder-actions button:nth-child(2) {
+  background: var(--danger);
+}
+
+.reminder-actions button:nth-child(2):hover {
+  background: #a8323b;
+}
+
+.reminder-actions button:nth-child(3) {
+  background: #647b8b;
+}
+
+.reminder-actions button:nth-child(3):hover {
+  background: #4c6372;
+}
+
+.success-message {
+  margin: 10px 0;
+  padding: 10px 13px;
+  border: 1px solid #c8e9d8;
+  border-radius: 9px;
+  background: var(--success-bg);
+  color: #126b4b;
+  font-size: 14px;
+}
+
+.error-message {
+  margin: 10px 0;
+  padding: 10px 13px;
+  border: 1px solid #f1c9cc;
+  border-radius: 9px;
+  background: var(--danger-bg);
+  color: #a8323b;
+  font-size: 14px;
+}
+
+/* Medicine management */
+
+.medicine-content {
+  width: min(100% - 40px, 1180px);
+  margin: 0 auto;
+  padding: 34px 0 60px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: 26px;
+}
+
+.medicine-form-card,
+.prescription-form-card {
+  width: 100%;
+  padding: 27px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.medicine-form-card h2,
+.prescription-form-card h2,
+.prescription-list-section h2 {
+  margin-bottom: 8px;
+  color: var(--navy);
+  font-size: 22px;
+}
+
+.medicine-form-card > p,
+.prescription-form-card > p {
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.medicine-form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.medicine-form-card label,
+.prescription-form-card label {
+  margin-top: 7px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.medicine-form-card input,
+.medicine-form-card select,
+.prescription-form-card input,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+.medicine-form-card input,
+.medicine-form-card select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cbd9e1;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.medicine-form-card input:focus,
+.medicine-form-card select:focus,
+.prescription-form-card input:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid rgba(8, 126, 139, 0.13);
+  border-color: var(--primary);
+}
+
+.reminder-time-input {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.reminder-time-input input {
+  flex: 1;
+}
+
+.medicine-list-section {
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.medicine-list-section h2 {
+  margin: 2px 0 17px;
+  color: var(--navy);
+  font-size: 23px;
+}
+
+.medicine-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.saved-medicine-card {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.saved-medicine-card h3 {
+  margin-bottom: 12px;
+  color: var(--navy);
+  font-size: 18px;
+}
+
+.saved-medicine-card p {
+  margin: 7px 0;
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.medicine-reminder-list {
+  margin: 14px 0;
+  padding: 13px;
+  border-radius: 10px;
+  background: #f2f8fa;
+}
+
+.medicine-reminder-list h4 {
+  margin-bottom: 8px;
+  color: var(--navy);
+  font-size: 14px;
+}
+
+.edit-button {
+  width: 100%;
+  margin-top: 12px;
+  background: var(--primary);
+}
+
+.delete-button {
+  width: 100%;
+  margin-top: 10px;
+  background: var(--danger);
+}
+
+.delete-button:hover {
+  background: #a8323b !important;
+}
+
+.cancel-button {
+  width: 100%;
+  margin-top: 10px;
+  background: #647b8b;
+}
+
+.cancel-button:hover {
+  background: #4c6372 !important;
+}
+
+/* Prescription management */
+
+.prescription-content {
+  width: min(100% - 48px, 1280px);
+  margin: 0 auto;
+  padding: 34px 0 60px;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.prescription-form-card h2,
+.prescription-list-section h2 {
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.prescription-form-card p {
+  color: var(--muted);
+  margin-bottom: 17px;
+  font-size: 14px;
+}
+
+.prescription-form-card label {
+  display: block;
+  margin-bottom: 9px;
+}
+
+.prescription-form-card input[type="file"] {
+  width: 100%;
+  padding: 13px;
+  border: 1px dashed #91b8c2;
+  border-radius: 10px;
+  margin-bottom: 17px;
+  background: #f7fbfc;
+  color: var(--muted);
+}
+
+.prescription-form-card button {
+  width: 100%;
+}
+
+.prescription-form-card button:disabled,
+.prescription-card button:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.upload-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.prescription-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.prescription-card {
+  padding: 21px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+
+.prescription-card h3 {
+  margin-bottom: 10px;
+  color: var(--navy);
+}
+
+.prescription-card p {
+  margin: 7px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.analysis-result {
+  margin-top: 18px;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #f5f9fb;
+}
+
+.analysis-result h3 {
+  margin-bottom: 9px;
+  color: var(--navy);
+}
+
+.analysis-result p {
+  color: var(--warning);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.analysis-result pre {
+  max-height: 400px;
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Reminder history table */
+
+.history-table-container {
+  width: 100%;
+  margin-top: 22px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.history-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+}
+
+.history-table th {
+  padding: 15px 17px;
+  background: #eaf4f6;
+  color: var(--navy);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.2px;
+}
+
+.history-table td {
+  padding: 14px 17px;
+  border-bottom: 1px solid #edf1f4;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.history-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.history-table tbody tr:hover {
+  background: #f7fbfc;
+}
+
+.status-taken,
+.status-missed,
+.status-pending {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.25px;
+  white-space: nowrap;
+}
+
+.status-taken {
+  color: #126b4b;
+  background: var(--success-bg);
+}
+
+.status-missed {
+  color: #a8323b;
+  background: var(--danger-bg);
+}
+
+.status-pending {
+  color: #8a5e0b;
+  background: var(--warning-bg);
+}
+
+/* Focus visibility and small-screen layout */
+
+:focus-visible {
+  outline: 3px solid rgba(8, 126, 139, 0.35);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1000px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .medicine-content {
+    grid-template-columns: 1fr;
+  }
+
+  .medicine-form-card {
+    max-width: 720px;
+  }
+
+  .prescription-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .dashboard-header {
+    min-height: 68px;
+    padding: 13px 17px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 18px;
+  }
+
+  .logout-button {
+    min-height: 38px;
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .dashboard-content {
+    width: min(100% - 30px, 1440px);
+    padding: 25px 0 45px;
+  }
+
+  .dashboard-content h2 {
+    font-size: 22px;
+  }
+
+  .dashboard-cards,
+  .medicine-list {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .dashboard-card {
+    padding: 19px;
+  }
+
+  .reminders-section {
+    padding: 15px;
+  }
+
+  .push-notification-section {
+    padding: 17px;
+  }
+
+  .reminder-actions {
+    flex-direction: column;
+  }
+
+  .reminder-actions button {
+    width: 100%;
+  }
+
+  .medicine-content,
+  .prescription-content {
+    width: min(100% - 28px, 100%);
+    padding: 22px 0 42px;
+  }
+
+  .medicine-form-card,
+  .prescription-form-card {
+    padding: 20px;
+  }
+
+  .saved-medicine-card {
+    padding: 18px;
+  }
+
+  .history-table-container {
+    border-radius: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
