@@ -22,7 +22,7 @@ function Prescriptions() {
   const fetchPrescriptions = async () => {
     try {
       const response = await axios.get(
-        `http://localhost:8080/api/prescriptions/${userId}`
+        `${import.meta.env.VITE_BACKEND_URL}/api/prescriptions/${userId}`
       );
       setPrescriptions(response.data);
     } catch (err) {
@@ -74,7 +74,7 @@ function Prescriptions() {
 
     try {
       await axios.post(
-        `http://localhost:8080/api/prescriptions/${userId}`,
+        `${import.meta.env.VITE_BACKEND_URL}/api/prescriptions/${userId}`,
         formData
       );
 
@@ -101,7 +101,7 @@ function Prescriptions() {
 
     try {
       const response = await axios.post(
-        `http://localhost:8080/api/prescriptions/${userId}/${prescriptionId}/analyze`
+        `${import.meta.env.VITE_BACKEND_URL}/api/prescriptions/${userId}/${prescriptionId}/analyze`
       );
 
       setAnalysisResults((previous) => ({
@@ -142,7 +142,7 @@ function Prescriptions() {
 
     try {
       const response = await axios.post(
-        "http://localhost:8080/api/prescriptions/extract-medicines",
+        `${import.meta.env.VITE_BACKEND_URL}/api/prescriptions/extract-medicines`,
         { extractedText }
       );
 
@@ -236,7 +236,7 @@ function Prescriptions() {
       };
 
       const response = await axios.post(
-        `http://localhost:8080/api/medicines/${userId}/from-prescription`,
+        `${import.meta.env.VITE_BACKEND_URL}/api/medicines/${userId}/from-prescription`,
         payload
       );
 
@@ -276,7 +276,7 @@ function Prescriptions() {
 
     try {
       const response = await axios.delete(
-        `http://localhost:8080/api/prescriptions/${userId}/${prescriptionId}`
+        `${import.meta.env.VITE_BACKEND_URL}/api/prescriptions/${userId}/${prescriptionId}`
       );
 
       setMessage(response.data.message);

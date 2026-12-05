@@ -44,7 +44,7 @@ function Register() {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:8080/api/auth/register",
+        `${import.meta.env.VITE_BACKEND_URL}/api/auth/register`,
         {
           name: formData.name,
           email: formData.email,
