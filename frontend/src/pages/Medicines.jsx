@@ -204,6 +204,14 @@ function Medicines() {
     }
   };
 
+  const getReminderLabel = (time) => {
+    const hour = Number(String(time).split(":")[0]);
+    if (hour >= 5 && hour < 12) return "🌅 Morning";
+    if (hour >= 12 && hour < 16) return "☀️ Afternoon";
+    if (hour >= 16 && hour < 20) return "🌇 Evening";
+    return "🌙 Night";
+  };
+
   const formatTime = (time) => {
     if (!time) return "";
     const [hours, minutes] = String(time).substring(0, 5).split(":");
@@ -212,6 +220,7 @@ function Medicines() {
     return date.toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit",
+      hour12: true,
     });
   };
 
@@ -373,15 +382,14 @@ function Medicines() {
                     {item.reminderTimes?.length > 0 ? (
                       item.reminderTimes.map((time, index) => (
                         <p key={index}>
-                          {["🌅 Morning", "☀️ Afternoon", "🌙 Night"][index] ||
-                            `Reminder ${index + 1}`}
+                          {getReminderLabel(time)}
                           : <strong>{formatTime(time)}</strong>
                         </p>
                       ))
                     ) : (
                       <p>
                         {item.reminderTime
-                          ? formatTime(item.reminderTime)
+                          ? `${getReminderLabel(item.reminderTime)}: ${formatTime(item.reminderTime)}`
                           : "No reminders configured"}
                       </p>
                     )}
