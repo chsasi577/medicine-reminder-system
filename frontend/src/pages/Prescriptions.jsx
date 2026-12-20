@@ -1,10 +1,22 @@
-
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
 
+const api = axios.create({
+  baseURL: (import.meta.env.VITE_BACKEND_URL || "http://localhost:8080").replace(/\/+$/, "")
+});
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token");
+  if (!token || !localStorage.getItem("userId")) {
+    throw new Error("Please log in again.");
+  }
+  config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
 function Prescriptions() {
-  const userId = 4; // Temporary test user ID
+  const userId = localStorage.getItem("userId");
 
   const [file, setFile] = useState(null);
   const [prescriptions, setPrescriptions] = useState([]);
@@ -21,12 +33,12 @@ function Prescriptions() {
 
   const fetchPrescriptions = async () => {
     try {
-      const response = await axios.get(
-        `${import.meta.env.VITE_BACKEND_URL}/api/prescriptions/${userId}`
+      const response = await api.get(
+        `/api/prescriptions/${userId}`
       );
       setPrescriptions(response.data);
     } catch (err) {
-      setError("Unable to load prescriptions.");
+      setError(err.response?.data?.error || err.response?.data?.message || err.message || "Unable to load prescriptions.");
     }
   };
 
@@ -73,8 +85,8 @@ function Prescriptions() {
     setError("");
 
     try {
-      await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/api/prescriptions/${userId}`,
+      await api.post(
+        `/api/prescriptions/${userId}`,
         formData
       );
 
@@ -86,6 +98,8 @@ function Prescriptions() {
     } catch (err) {
       setError(
         err.response?.data?.error ||
+        err.response?.data?.message ||
+        err.message ||
         "Unable to upload prescription."
       );
     } finally {
@@ -100,8 +114,8 @@ function Prescriptions() {
     setError("");
 
     try {
-      const response = await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/api/prescriptions/${userId}/${prescriptionId}/analyze`
+      const response = await api.post(
+        `/api/prescriptions/${userId}/${prescriptionId}/analyze`
       );
 
       setAnalysisResults((previous) => ({
@@ -141,8 +155,8 @@ function Prescriptions() {
     setError("");
 
     try {
-      const response = await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/api/prescriptions/extract-medicines`,
+      const response = await api.post(
+        `/api/prescriptions/extract-medicines`,
         { extractedText }
       );
 
@@ -235,8 +249,8 @@ function Prescriptions() {
         reminderTimes: draft.reminderTimes
       };
 
-      const response = await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/api/medicines/${userId}/from-prescription`,
+      const response = await api.post(
+        `/api/medicines/${userId}/from-prescription`,
         payload
       );
 
@@ -275,8 +289,8 @@ function Prescriptions() {
     setError("");
 
     try {
-      const response = await axios.delete(
-        `${import.meta.env.VITE_BACKEND_URL}/api/prescriptions/${userId}/${prescriptionId}`
+      const response = await api.delete(
+        `/api/prescriptions/${userId}/${prescriptionId}`
       );
 
       setMessage(response.data.message);

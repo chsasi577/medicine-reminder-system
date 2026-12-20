@@ -3,6 +3,10 @@ import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
 
+const BACKEND_URL = (
+  import.meta.env.VITE_BACKEND_URL || "http://localhost:8080"
+).replace(/\/+$/, "");
+
 function Login() {
   const navigate = useNavigate();
 
@@ -31,8 +35,17 @@ function Login() {
 
     try {
       const response = await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/api/auth/login`,
-        formData
+        `${BACKEND_URL}/api/auth/login`,
+        {
+          email: formData.email.trim(),
+          password: formData.password
+        },
+        {
+          headers: {
+            "Content-Type": "application/json"
+          },
+          timeout: 10000
+        }
       );
 
       const data = response.data;
@@ -43,23 +56,37 @@ function Login() {
         );
       }
 
-      // Save the authenticated user's information.
       localStorage.setItem("token", data.token);
       localStorage.setItem("userId", String(data.userId));
       localStorage.setItem("userName", data.name || "");
-      localStorage.setItem("userEmail", data.email || formData.email);
+      localStorage.setItem(
+        "userEmail",
+        data.email || formData.email
+      );
 
       setMessage(data.message || "Login successful!");
 
       navigate("/dashboard");
 
     } catch (err) {
-      setError(
-        err.response?.data?.error ||
-        err.response?.data?.message ||
-        err.message ||
-        "Login failed. Please check your email and password."
-      );
+
+      if (err.response?.status === 404) {
+        setError(
+          "Login API not found. Check the backend URL."
+        );
+      } else if (!err.response && err.request) {
+        setError(
+          "Cannot connect to the backend. Make sure Spring Boot is running on port 8080."
+        );
+      } else {
+        setError(
+          err.response?.data?.error ||
+          err.response?.data?.message ||
+          err.message ||
+          "Login failed. Please try again."
+        );
+      }
+
     } finally {
       setLoading(false);
     }
@@ -99,8 +126,13 @@ function Login() {
             required
           />
 
-          {error && <p className="error-message">{error}</p>}
-          {message && <p className="success-message">{message}</p>}
+          {error && (
+            <p className="error-message">{error}</p>
+          )}
+
+          {message && (
+            <p className="success-message">{message}</p>
+          )}
 
           <button type="submit" disabled={loading}>
             {loading ? "Logging in..." : "Login"}
